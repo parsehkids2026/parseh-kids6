@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parseh Kids — دنیای Google (بسته استودیو نسخه ۵)</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#241a4d;--ivory:#fff8ec;--gold:#ffc93c;--ruby:#e63462;--teal:#0fb5a6;--vio:#6d3df5;--sap:#1f6feb;--em:#12a15f;--amb:#f08a1c;--bar:76px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI",system-ui,sans-serif;color:var(--ivory);line-height:1.9;background:radial-gradient(900px 500px at 85% -5%,#e6346255,transparent),radial-gradient(800px 600px at 0 30%,#6d3df566,transparent),radial-gradient(700px 500px at 90% 80%,#0fb5a644,transparent),#150f33}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* language bar */
+.pkLang{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px;background:#150f33ee;backdrop-filter:blur(10px);border-bottom:2px solid #ffc93c55;direction:ltr}
+.pkLang span.t{color:var(--gold);font-weight:700;font-size:.85rem;direction:rtl}
+.pkLang button{border:2px solid #ffffff44;background:#2a1f66;color:#fff;border-radius:99px;padding:6px 16px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pkLang button.on{background:linear-gradient(135deg,var(--gold),var(--amb));color:#241a4d;border-color:var(--gold)}
+.pkMini{background:linear-gradient(135deg,#ffe28a,var(--amb));color:#241a4d;border-radius:99px;padding:6px 14px;font-weight:800}
+.pkApp{display:grid;grid-template-columns:340px 1fr;gap:18px;padding:18px;direction:ltr;max-width:1500px;margin:auto}
+.pkMain{direction:rtl;min-width:0}
+.pkHead{border-radius:28px;padding:26px 22px;margin-bottom:16px;background:linear-gradient(120deg,#e63462,#6d3df5 55%,#0fb5a6);box-shadow:0 14px 34px #0008;border:2px solid #ffffff33}
+.pkHead h1{margin:0;font-size:clamp(1.6rem,3.2vw,2.4rem);text-shadow:0 2px 0 #0004}
+.pkHead p{margin:4px 0 0;font-size:1.1rem}
+.pkCard{background:linear-gradient(160deg,#fff8ec,#ffeccc);color:var(--ink);border-radius:24px;box-shadow:0 10px 26px #0006;padding:18px;margin-bottom:16px;border:2px solid #ffc93c88}
+.pkProg{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.pkBar{height:22px;background:#241a4d22;border-radius:99px;overflow:hidden;box-shadow:inset 0 2px 4px #0003}
+.pkBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ruby),var(--amb),var(--gold));transition:width .7s}
+.pkCoin{background:radial-gradient(circle at 30% 25%,#fff3b0,var(--gold) 45%,#d98a00);border-radius:22px;padding:10px 18px;font-weight:800;text-align:center;color:#3a2600;box-shadow:0 6px 14px #d98a0066}
+.pop{animation:pop .7s}
+@keyframes pop{40%{transform:scale(1.3) rotate(-5deg)}}
+.pkTasks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:.9rem}
+.pkMasc{width:70px;height:70px}.pkMasc g{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.pkSay{font-size:.9rem;background:var(--vio);color:#fff;border-radius:14px;padding:3px 12px;margin-top:6px;display:inline-block}
+details{border-radius:24px;margin-bottom:16px;box-shadow:0 10px 26px #0006;overflow:hidden;border:2px solid #ffffff33;--c1:#e63462;--c2:#f08a1c}
+details:nth-of-type(2){--c1:#6d3df5;--c2:#1f6feb}details:nth-of-type(3){--c1:#0fb5a6;--c2:#12a15f}details:nth-of-type(4){--c1:#f08a1c;--c2:#e63462}details:nth-of-type(5){--c1:#1f6feb;--c2:#0fb5a6}details:nth-of-type(6){--c1:#d6307f;--c2:#6d3df5}details:nth-of-type(7){--c1:#12a15f;--c2:#f0b81c}
+summary{cursor:pointer;padding:16px 20px;font-weight:800;font-size:1.15rem;list-style:none;color:#fff;background:linear-gradient(120deg,var(--c1),var(--c2));text-shadow:0 1px 0 #0004}
+summary::before{content:"♪ ";color:var(--gold)}
+.pkBody{padding:8px 20px 22px;background:linear-gradient(170deg,#fff8ec,#fdebd0);color:var(--ink)}
+.pkBody h3{color:var(--c1);margin:22px 0 4px;font-size:1.15rem;border-bottom:3px solid var(--c2);display:inline-block}
+.pkImg{max-width:100%;border-radius:20px;display:block;margin:12px auto;box-shadow:0 8px 22px #0004}
+.pkPh{border:3px dashed var(--ruby);border-radius:18px;padding:22px;text-align:center;background:#ffe9ef;margin:10px 0}
+.pkBtn{border:0;border-radius:14px;padding:9px 18px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--teal),var(--sap));color:#fff;box-shadow:0 3px 0 #0003}
+.pkBtn.alt{background:linear-gradient(135deg,var(--ruby),var(--amb))}.pkBtn.ghost{background:#e4dcf7;color:var(--ink);box-shadow:none}
+.pkBtn:hover{filter:brightness(1.1)}
+a.pkBtn{display:inline-block;text-decoration:none}
+input,textarea{width:100%;padding:10px;border-radius:14px;border:2px solid #6d3df566;background:#fff;color:var(--ink);margin:3px 0}
+textarea{min-height:140px;resize:vertical}
+.pkVocab{margin:10px 0}
+.pkWord{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px;border:2px solid #12a15f66;border-radius:18px;padding:8px;background:#f1fff7;margin:8px 0}
+.pkPill{display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:3px 8px;border:2px solid transparent}
+.pkPill.act{border-color:var(--amb);background:#fff2d6}
+.pkPill b{flex:1;font-size:.95rem}
+.pkLb{font-size:.7rem;font-weight:800;background:var(--vio);color:#fff;border-radius:8px;padding:0 6px}
+.pkPill .pkBtn{padding:1px 10px;border-radius:99px}
+.pkCn{font-size:.75rem;background:var(--gold);color:#3a2600;border-radius:99px;padding:0 8px;white-space:nowrap;font-weight:700}
+.pkVerse{border-bottom:1px dashed #6d3df544;padding:4px 0}
+.pkVerse div{display:flex;gap:8px;align-items:center}
+.pkVerse .l{direction:ltr}.pkVerse .r{direction:rtl}
+.pkGrp{font-weight:800;color:var(--c1);margin-top:12px}
+.pkChips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.pkChip{display:flex;align-items:center;gap:4px;border:2px solid var(--vio);border-radius:16px;background:#fff;padding:2px 4px 2px 10px;direction:ltr}
+.pkChip.on{background:linear-gradient(135deg,var(--vio),var(--ruby));color:#fff}
+.pkChip button.s{border:0;background:none;color:inherit;cursor:pointer;font-weight:700;text-align:left}
+.pkChip small{display:block;font-weight:400;opacity:.85;line-height:1.2}
+.pkChip .pkBtn{padding:0 9px}
+.pkLib{padding:0}.pkLib li{background:#efe8ff;border-radius:14px;padding:8px 12px;margin:6px 0;list-style:none}
+.pkLib img{max-height:60px;border-radius:8px}
+.pkItem{border-right:5px solid var(--c1);padding:2px 12px;margin:10px 0;background:#ffffff88;border-radius:12px}
+.pkToast{position:fixed;top:70px;left:50%;transform:translate(-50%,-30px);opacity:0;background:var(--gold);color:#3a2600;font-weight:800;border-radius:99px;padding:8px 22px;z-index:99;transition:.4s;pointer-events:none}
+.pkToast.show{opacity:1;transform:translate(-50%,0)}
+/* agent */
+.pkAgent{position:sticky;top:calc(var(--bar) + 10px);height:calc(100vh - var(--bar) - 28px);display:flex;flex-direction:column;background:#fff8ec;color:var(--ink);border-radius:26px;box-shadow:0 12px 30px #0007;border:3px solid var(--teal);overflow:hidden;align-self:start}
+.pkAgent header{background:linear-gradient(120deg,var(--teal),var(--sap));color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.pkStat{font-size:.8rem}.pkStat::before{content:"● ";color:#ffd0d0}
+.pkMsgs{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px;direction:rtl}
+.pkM{padding:8px 12px;border-radius:16px;max-width:88%}
+.pkM.u{background:#cfe3ff;align-self:flex-start}.pkM.a{background:#c9f2e0;align-self:flex-end}.pkM.e{background:#ffd9e0;align-self:center}
+.pkIn{display:flex;gap:6px;padding:10px;border-top:2px solid #e9dcc0;direction:rtl}
+.pkIn input{flex:1;margin:0}
+.pkMic.live{background:var(--ruby);animation:pop 1s infinite}
+.pkFab{display:none}
+@media(max-width:900px){
+ .pkApp{grid-template-columns:1fr}
+ .pkAgent{position:fixed;inset:auto 8px 8px 8px;height:70vh;z-index:60;transform:translateY(120%);transition:transform .3s}
+ .pkAgent.open{transform:none}
+ .pkFab{display:block;position:fixed;bottom:12px;left:12px;z-index:50;border-radius:99px;border:0;background:linear-gradient(135deg,var(--teal),var(--sap));color:#fff;padding:12px 18px;font-weight:800}
+ .pkProg{grid-template-columns:auto 1fr}
+}
+@media(min-width:901px){.pkAgent.min{height:auto}.pkAgent.min .pkMsgs,.pkAgent.min .pkIn{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* Palette lives in these variables: swap them to match the reference image */
+:root{--bg:#0a1428;--s1:#11213f;--s2:#162a4f;--s3:#22375f;--ln:#2a416d;--tx:#e6ecf7;--mu:#9db0cf;--ac:#3f78c9;--ac2:#5aa9e6;--gd:#d9b26a;--ink:#e6ecf7;--ivory:#e6ecf7;--gold:#d9b26a;--ruby:#c5586f;--teal:#4cc3b5;--vio:#5b7bd5;--sap:#3f78c9;--em:#4cc3b5;--amb:#d9b26a}
+body{background:radial-gradient(900px 500px at 90% -10%,#1a3a6b66,transparent),var(--bg);color:var(--tx)}
+a{color:#8fc1f5}
+.pkLang{background:#0a1428f2;border-bottom:1px solid var(--ln);padding:6px 12px;gap:6px}
+.pkLang span.t{color:var(--mu);font-weight:600}
+.pkLang button{background:var(--s1);border:1px solid var(--ln);color:var(--tx);padding:3px 12px;font-weight:600}
+.pkLang button.on{background:var(--gd);color:#0a1428;border-color:var(--gd)}
+.pkMini{background:var(--s1);color:var(--gd);border:1px solid #d9b26a88}
+.pkHead{background:var(--s1);border:1px solid var(--ln);border-top:3px solid var(--gd);box-shadow:0 10px 28px #0006}
+.pkHead h1{text-shadow:none;letter-spacing:.2px}
+.pkCard{background:var(--s1);color:var(--tx);border:1px solid var(--ln);box-shadow:0 8px 22px #0005}
+.pkBar{background:var(--bg);box-shadow:none;border:1px solid var(--ln)}
+.pkBar i{background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.pkCoin{background:var(--s2);color:var(--gd);border:1px solid #d9b26a88;box-shadow:none}
+.pkSay{background:var(--s2);color:#cfe0ff;border:1px solid var(--ln)}
+.pkTimer{margin-top:8px;font-size:.9rem;color:var(--mu);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pkTimer .pkBtn{padding:1px 12px}
+details{border:1px solid var(--ln);box-shadow:0 8px 22px #0005;background:var(--s1)}
+details:nth-of-type(n){--c1:var(--ac2);--c2:var(--gd)}
+summary{background:var(--s2);color:var(--tx);text-shadow:none}
+summary::before{color:var(--gd)}
+details[open]>summary{background:#1c3a6e}
+.pkBody{background:#0f1c38;color:var(--tx)}
+.pkBody h4{color:var(--gd);margin:18px 0 4px;font-size:1.02rem}
+.pkSub{margin:12px 0;box-shadow:none;border-radius:16px;background:var(--s1)}
+.pkSub>summary{font-size:1rem;padding:11px 16px;background:#13264a}
+.pkSub[open]>summary{background:#1a3566}
+.pkSubBody{padding:4px 16px 16px}
+.pkImg{border:1px solid var(--ln);box-shadow:0 6px 18px #0006;margin:14px auto}
+.pkPh{background:var(--s2);border-color:var(--ac2);color:var(--mu)}
+.pkBtn{background:var(--ac);box-shadow:none;border-radius:12px;font-weight:700}
+.pkBtn.alt{background:#8c4a5c}.pkBtn.ghost{background:var(--s3);color:var(--tx)}
+input,textarea{background:var(--bg);color:var(--tx);border:1px solid var(--ln)}
+input::placeholder,textarea::placeholder{color:#6f84a8}
+.pkGrp{color:var(--gd)}
+.pkChip{background:var(--s1);border:1px solid #3a568a;color:var(--tx);padding:3px 14px;border-radius:99px;cursor:pointer;direction:ltr}
+.pkChip.on{background:var(--ac);border-color:var(--ac2);color:#fff}
+.pkVerse{display:flex;gap:8px;direction:ltr;align-items:center;border-bottom:1px solid #1f3560;padding:3px 0}
+.pkItem{background:var(--s1);border-right:3px solid var(--gd);color:var(--tx)}
+.pkLib li{background:var(--s1);border:1px solid var(--ln)}
+.pkCn{background:var(--s2);color:var(--gd);border:1px solid #d9b26a55;font-weight:600}
+/* "In Other Languages" card: compact, separate from the lesson */
+.pkLd{margin:16px 0 4px;border-radius:14px;background:#0d1a35;border:1px dashed #3a568a;box-shadow:none}
+.pkLd>summary{font-size:.9rem;font-weight:600;padding:8px 14px;background:transparent;color:var(--mu)}
+.pkLd>summary::before{content:"🌐 ";color:inherit}
+.pkLd[open]>summary{background:transparent}
+.pkLc{max-width:480px;margin:4px auto 12px;padding:10px;border-radius:14px;background:var(--s1);border:1px solid var(--ln)}
+.pkLt{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.pkLt button{padding:2px 10px;font-size:.8rem;border-radius:99px}
+.pkLt button.on{background:var(--gd);color:#0a1428}
+.pkLw{display:flex;align-items:center;gap:8px;padding:3px 4px;border-bottom:1px solid #1f3560;font-size:.92rem}
+.pkLw b,.pkLw span.tx{flex:1;font-weight:500}
+.pkLw .pkBtn{padding:0 10px;border-radius:99px;background:var(--s3)}
+.pkLg{font-size:.75rem;color:var(--mu);margin:8px 0 2px}
+.pkAgent{background:#0f1c38;color:var(--tx);border:1px solid var(--ac)}
+.pkAgent header{background:var(--s2)}
+.pkM.u{background:var(--s3)}.pkM.a{background:#183a52}.pkM.e{background:#4a2433}
+.pkIn{border-top:1px solid var(--ln)}
+.pkToast{background:var(--gd)}
+.pkFab{background:var(--ac)}
+
+
+/* each drawer has its own pastel colour; the language card is always gold */
+.pkMain>details:nth-of-type(1){--p:#a8d4f2;--pa:#a8d4f21f;--pd:#0e2038}
+.pkMain>details:nth-of-type(2){--p:#f2b5c9;--pa:#f2b5c91f;--pd:#1e1a31}
+.pkMain>details:nth-of-type(3){--p:#b4e5cc;--pa:#b4e5cc1f;--pd:#0e2530}
+.pkMain>details:nth-of-type(4){--p:#cdc2f0;--pa:#cdc2f01f;--pd:#181c3a}
+.pkMain>details:nth-of-type(5){--p:#f6cba5;--pa:#f6cba51f;--pd:#201f2e}
+.pkMain>details:nth-of-type(6){--p:#a6e3e0;--pa:#a6e3e01f;--pd:#0d2634}
+.pkMain>details:nth-of-type(7){--p:#d3e5a3;--pa:#d3e5a31f;--pd:#152433}
+.pkMain>details:nth-of-type(8){--p:#e6bdec;--pa:#e6bdec1f;--pd:#201a33}
+.pkMain>details{border:1px solid var(--p);--c1:var(--p);--c2:var(--p)}
+.pkMain>details>summary{background:var(--p);color:#10203d}
+.pkMain>details>summary::before{color:#10203d}
+.pkMain>details[open]>summary{background:var(--p)}
+.pkMain>details>.pkBody{background:var(--pd)}
+.pkMain>details .pkSub{background:var(--pa);border:1px solid var(--p)}
+.pkMain>details .pkSub>summary{background:var(--pa);color:var(--p)}
+.pkMain>details .pkSub[open]>summary{background:#ffffff14}
+.pkMain>details .pkBody h4,.pkMain>details .pkGrp{color:var(--p)}
+.pkMain>details .pkItem{border-right-color:var(--p);background:var(--pa)}
+.pkMain>details .pkBody .pkBtn:not(.ghost):not(.alt){background:var(--p);color:#10203d}
+.pkMain>details .pkChip.on{background:var(--p);color:#10203d;border-color:var(--p)}
+.pkMain>details .pkImg{border-color:var(--p)}
+/* Suno guide images: small, click to enlarge */
+.pkMain>details:nth-of-type(2) .pkImg{max-width:min(100%,260px);max-height:230px;width:auto;object-fit:contain;cursor:zoom-in}
+.pkMain>details:nth-of-type(2) .pkImg.big{max-width:100%;max-height:none;cursor:zoom-out}
+/* "language" card: fixed gold title and colour in every section */
+.pkMain details.pkSub.pkLd{background:#241f0e;border:2px solid #ffd166;border-radius:16px;margin:18px 0 6px}
+.pkMain details.pkSub.pkLd>summary{background:#ffd166;color:#241a00;font-weight:800;font-size:1rem;padding:10px 16px;border-radius:13px}
+.pkMain details.pkSub.pkLd[open]>summary{background:#ffd166;border-radius:13px 13px 0 0}
+.pkMain details.pkSub.pkLd>summary::before{content:"🌐 ";color:inherit}
+.pkMain .pkLc{max-width:520px;margin:8px auto 12px;background:transparent;border:0;direction:ltr;padding:4px 10px}
+.pkLh{font-size:.85rem;color:#ffd166;background:#ffd16618;border-radius:10px;padding:4px 10px;margin:4px 0 8px}
+.pkLt button.on{background:#ffd166!important;color:#241a00!important}
+.pkLw{color:#e6ecf7}
+.pkLg{color:#ffd166!important;font-weight:700}
+.pkFaW{font-size:.8rem;color:var(--mu);min-width:70px;text-align:right}
+.pkMain .pkLw .pkBtn{background:#3a3217;color:#ffd166}
+.pkCn{background:#3a3217;color:#ffd166;border:1px solid #ffd16688}
+.pkFly{position:fixed;z-index:200;font-size:28px;transition:transform .85s cubic-bezier(.5,0,.8,.4),opacity .85s;pointer-events:none}
+.pkMusicBtn{border:1px solid var(--ln);background:var(--s1);color:#e6ecf7;border-radius:99px;padding:3px 12px;font-weight:600;cursor:pointer}
+.pkMusicBtn.off{opacity:.55;text-decoration:line-through}
+/* digital clock */
+.pkClock{position:fixed;right:16px;bottom:16px;z-index:70;width:310px;max-width:calc(100vw - 24px);background:#0a1a34f2;border:2px solid #6fe3e1;border-radius:22px;box-shadow:0 14px 36px #000b;touch-action:none;user-select:none;cursor:grab}
+.pkClock.drag{cursor:grabbing;box-shadow:0 18px 44px #000d}
+.pkClockH{padding:8px 14px;display:flex;justify-content:space-between;align-items:center;color:#9fe9e7;font-weight:800}
+.pkClockH .pkBtn{padding:0 12px}
+.pkClockB{padding:0 14px 14px;text-align:center}
+.pkClockL{font-size:.82rem;color:#9db0cf;margin-top:6px}
+.pkDig{font:700 2.7rem/1.1 "Courier New",ui-monospace,monospace;color:#6fe3e1;text-shadow:0 0 14px #6fe3e199;letter-spacing:2px;direction:ltr}
+.pkDig.dim{font-size:1.8rem;color:#cdd8ee;text-shadow:none}
+.pkClockBtns{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.pkClock.min .pkClockB{display:none}
+@media(max-width:900px){.pkClock{width:250px;bottom:70px}.pkDig{font-size:2.1rem}}
+
+
+.pkMain>details:nth-of-type(1){--pk:#1d6fa5;--pl:#eaf5fd}.pkMain>details:nth-of-type(2){--pk:#b03360;--pl:#fdeef3}
+.pkMain>details:nth-of-type(3){--pk:#2c8a5f;--pl:#eaf8f1}.pkMain>details:nth-of-type(4){--pk:#6652b8;--pl:#f1eefc}
+.pkMain>details:nth-of-type(5){--pk:#b0652a;--pl:#fdf1e6}.pkMain>details:nth-of-type(6){--pk:#1c8585;--pl:#e8f8f7}
+.pkMain>details:nth-of-type(7){--pk:#66861c;--pl:#f3f9e4}.pkMain>details:nth-of-type(8){--pk:#983fa6;--pl:#f9eefb}
+.pkProgT{font-weight:800;color:#ffd166;font-size:1.1rem;margin-bottom:4px}
+/* lesson text: white paper, larger type, friendly headings */
+.pkMain>details>.pkBody{background:#fff;color:#1b2a4a;font-size:1.12rem;padding:10px 22px 24px}
+.pkMain>details .pkBody p{line-height:2.1;margin:.75em 0}
+.pkMain>details .pkBody small{font-size:.98rem;color:#43557a}
+.pkMain>details .pkBody a:not(.pkBtn){color:var(--pk)}
+.pkMain>details .pkSub{background:var(--pl);border:2px solid var(--p);margin:18px 0;border-radius:18px}
+.pkMain>details .pkSub>summary{background:var(--p);color:#10203d;font-size:1.22rem;font-weight:800;padding:14px 18px}
+.pkMain>details .pkSub>summary::before{content:"★ ";color:var(--pk)}
+.pkMain>details .pkSub[open]>summary{background:var(--p)}
+.pkMain>details .pkSubBody{background:#fff;color:#1b2a4a;padding:6px 20px 18px;border-radius:0 0 16px 16px}
+.pkMain>details .pkBody h4{color:var(--pk);font-size:1.18rem;border-right:5px solid var(--p);padding-right:10px;margin:22px 0 4px}
+.pkCall{background:var(--pl);border-right:5px solid var(--pk);border-radius:14px;padding:10px 18px}
+.pkMain>details .pkItem{background:var(--pl);color:#1b2a4a;border-right:5px solid var(--pk)}
+.pkMain>details .pkBody input:not([type=checkbox]):not(.pk-music-wheel-intention-input),.pkMain>details .pkBody textarea:not(.pk-music-wheel-prompt-textarea){background:#fff;color:#1b2a4a;border:2px solid var(--p);font-size:1rem}
+.pkMain>details .pkBody input::placeholder,.pkMain>details .pkBody textarea::placeholder{color:#8a97b2}
+.pkMain>details .pkChip{background:#fff;color:#1b2a4a;border:2px solid var(--p)}
+.pkMain>details .pkChip.on{background:var(--p);color:#10203d}
+.pkMain>details .pkGrp{color:var(--pk);font-size:1.05rem}
+.pkMain>details .pkVerse{border-bottom:1px solid #dde4f0;color:#1b2a4a}
+.pkMain>details .pkLib li{background:var(--pl);color:#1b2a4a;border:1px solid var(--p)}
+.pkMain>details .pkPh{background:var(--pl);color:#43557a}
+.pkMain>details .pkBody .pkBtn:not(.ghost):not(.alt){background:var(--pk);color:#fff}
+.pkMain>details .pkBody .pkBtn.ghost{background:#e6ecf7;color:#1b2a4a}
+.pkMain>details .pkImg{border:2px solid var(--p)}
+.pkPaper{background:#fff;color:#1b2a4a;font-size:1.12rem;border-color:#a8d4f2}.pkPaper h2{color:#1d6fa5}.pkPaper p{line-height:2.1}
+/* end-of-drawer footer */
+.pkEnd{margin-top:20px;padding:14px;border-radius:16px;background:var(--pl);border:2px dashed var(--p);text-align:center}
+.pkDone{font-weight:800;color:var(--pk);margin-bottom:8px;font-size:1.08rem}
+.pkEndB{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pkEndB .pkBtn b{font-weight:800}
+/* language card on the white page: golden, always the same */
+.pkMain details.pkSub.pkLd{background:#fff7dc;border:2px solid #f0b429;border-radius:16px;margin:20px 0 8px}
+.pkMain details.pkSub.pkLd>summary{background:#ffd166;color:#3a2a00;font-weight:800;font-size:1.05rem;padding:12px 16px;border-radius:13px}
+.pkMain details.pkSub.pkLd>summary::before{content:"🌐 ";color:inherit}
+.pkMain details.pkSub.pkLd[open]>summary{background:#ffd166;border-radius:13px 13px 0 0}
+.pkMain .pkLc{background:transparent;color:#1b2a4a}
+.pkMain .pkLw{color:#1b2a4a;border-bottom:1px solid #f0dca0;font-size:1.05rem}
+.pkMain .pkLh{color:#7a5200;background:#ffefb8;font-size:.95rem;font-weight:600}
+.pkMain .pkLg{color:#8a5a00!important}
+.pkMain .pkFaW{color:#6b7a99}
+.pkMain .pkLw .pkBtn{background:#ffd166!important;color:#3a2a00!important}
+.pkMain .pkCn{background:#fff;color:#7a5200;border:1px solid #f0b429}
+.pkMain .pkLt button{background:#fff!important;color:#3a2a00!important;border:1px solid #f0b429;font-size:.9rem}
+.pkMain .pkLt button.on{background:#ffd166!important}
+
+body{font-family:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif}.pkClock{cursor:default}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:12px 0}
+.vc{background:var(--pl);border:2px solid var(--p);border-radius:18px;padding:12px}.vc h4{margin:0 0 8px!important;border:0!important;padding:0!important}
+.vc video{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:block}
+.hb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.pkMain details .pkBtn.on{outline:3px solid #f43f5e}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.cmp .pkItem{margin:0}.cmp ul{margin:6px 0 0;padding-right:20px}
+.disc{background:var(--pl);border:2px dashed var(--p);border-radius:16px;padding:12px 16px;margin:16px 0}.disc textarea{min-height:90px}
+.nt{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.nt small{display:block}
+.vph{aspect-ratio:16/9;max-height:320px;border:3px dashed var(--p);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--pl);padding:16px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-weight:800;margin:10px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav class="pkLang" aria-label="Top bar"><span class="t">Parseh Kids | Google World 🚀</span><button id="gloBtn">🌍 زبان را ساده کن</button><span class="pkMini">🪙 <span id="pkCoins2">0</span></span></nav>
+<div class="pkToast" id="pkT"></div>
+<div class="pkClock" id="pkClock" role="group" aria-label="Timer"><div class="pkClockH">⠿ <span>ساعت مطالعه</span><button id="clkMin" class="pkBtn ghost" aria-label="minimize">–</button></div>
+ <div class="pkClockB"><div class="pkClockL">زمان مطالعه‌ی دقیق</div><div class="pkDig" id="dS">00:00:00</div><div class="pkClockL">کل زمان باز بودن صفحه</div><div class="pkDig dim" id="dT">00:00:00</div>
+ <div class="pkClockBtns"><button class="pkBtn" id="clkP">توقف</button><button class="pkBtn ghost" id="clkR">صفر کردن</button></div></div></div>
+<button class="pkFab" id="pkFab">🤖 دستیار</button>
+<div class="pkApp">
+<aside class="pkAgent" id="pkAgent" aria-label="Agent">
+ <header><div><b>🤖 مربی و همراه تو در دنیای Google</b><div class="pkStat">آماده‌ی کمک</div></div><button class="pkBtn ghost" id="pkMin" aria-label="close">✕</button></header>
+ <div class="pkMsgs" id="pkMsgs" aria-live="polite"><div class="pkM a">سلام هنرمند باهوش! 🎨 هرجا سوال داشتی یا خواستی بدونی قدم بعدی چیه، بپرس تا با هم جلو بریم!</div></div>
+ <div class="pkIn"><button class="pkBtn pkMic" id="pkMic" aria-label="mic">🎤</button><input id="pkInput" placeholder="سوالت رو بنویس..." aria-label="Message"><button class="pkBtn" id="pkSend">ارسال</button></div>
+</aside>
+<main class="pkMain">
+<div class="pkHead"><h1>🌍 به دنیای Google خوش آمدی!</h1><p>اینجا با هنر، خلاقیت، فناوری و تجربه‌های جالب Google آشنا می‌شوی و خودت چیزهای جدید را امتحان می‌کنی. 🚀</p>
+<p style="font-size:.95rem;opacity:.9">قرار نیست فقط چیزی را تماشا کنی؛ قرار است کشف کنی، امتحان کنی، بسازی و نتیجه کارت را در دفتر دیجیتال خودت نگه داری. 🎨🤖✨</p></div>
+
+<section class="pkCard" aria-label="Progress"><div class="pkProg"><svg class="pkMasc" viewBox="0 0 64 64" aria-hidden="true"><g><circle cx="32" cy="36" r="24" fill="#e63462"/><circle cx="23" cy="32" r="6" fill="#fff"/><circle cx="41" cy="32" r="6" fill="#fff"/><circle cx="24" cy="33" r="3" fill="#241a4d"/><circle cx="42" cy="33" r="3" fill="#241a4d"/><path d="M22 44q10 9 20 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 30q22-30 44 0" stroke="#ffc93c" stroke-width="5" fill="none"/></g></svg>
+ <div><div class="pkProgT">نوار پیشرفت تو در این دپارتمان</div><b>مسیر هنرمند دیجیتال من</b> <span id="pkPct">0%</span>
+ <div class="pkBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pkPb"><i id="pkFill"></i></div><div class="pkTasks" id="pkTasks"></div><div class="pkSay" id="pkSay">اولین ایستگاه را باز کن! 🚀</div></div>
+ <div class="pkCoin">🪙 <span id="pkCoins">0</span><div style="font-size:.75rem">قلک سکه</div></div></div></section>
+
+<details open><summary>معرفی دنیای گوگل</summary><div class="pkBody">
+ <p>🎯 «دنیای گوگل و کارهایی را که قرار است امسال با هم انجام دهیم، ببین.»</p>
+ <details class="pkSub"><summary>🎬 ویدئوی معرفی دنیای گوگل</summary><div class="pkSubBody">
+  <div class="vph"><div style="font-size:2rem">▶️</div><b>ویدئوی معرفی دنیای گوگل و کارهای امسال</b><small>کادر آماده است؛ فایل ویدئو را اینجا قرار بده.</small></div></div></details>
+ <details class="pkSub"><summary>✨ چیزهایی که منتظر توست</summary><div class="pkSubBody">
+  <div class="pkItem"><b>🌊 آزمایش‌های تعاملی</b><p>ورود به دنیاهای زنده مثل اقیانوس هوش مصنوعی، پرتره‌های پویا و بوم‌های نقاشی دیجیتال گوگل.</p></div>
+  <div class="pkItem"><b>🏺 کارگاه‌های سه‌بعدی</b><p>چرخ سفالگری سه‌بعدی تاریخی، شکل‌دادن گل با دست و پختن کوزه‌ها در کوره دیجیتال.</p></div>
+  <div class="pkItem"><b>🤖 هوش مصنوعی و بازی‌سازی</b><p>مقایسه اسکرچ و هوش مصنوعی گوگل و ساخت کاراکترهایی که خودشان فکر می‌کنند و حرف می‌زنند.</p></div>
+  <div class="pkItem"><b>📖 دفتر دیجیتال و کشف‌ها</b><p>ثبت آثار، ایده‌ها، ضبط صوت و تشکیل پرونده رشد دیجیتال برای نمایش دستاوردهای تو.</p></div></div></details>
+ <details class="pkSub pkLd" id="gloD"><summary>زبان را ساده کن (کلمه‌های انگلیسی)</summary><div class="pkSubBody"><div class="pkLh">روی ▶ بزن تا تلفظ هر کلمه را بشنوی.</div><div class="pkLc" id="gl"></div></div></details>
+</div></details>
+
+<details><summary>ایستگاه اول ✦ با موجودات دریایی نقاشی کن! (Splash Canvas)</summary><div class="pkBody">
+ <p><small>Google Arts &amp; Culture ✦ هوش مصنوعی و موجودات سخنگو</small></p>
+ <details class="pkSub"><summary>🚀 ورود به آزمایش رسمی Splash Canvas</summary><div class="pkSubBody"><p>روی دکمه زیر کلیک کن تا مستقیماً وارد تجربه اصلی گوگل آرتز بشی:</p>
+  <p style="text-align:center"><a class="pkBtn" data-st="splash" target="_blank" rel="noopener noreferrer" href="https://artsandculture.google.com/experiment/splash-canvas/vQFCtQB7FDnYkA">🚀 ورود به Splash Canvas در گوگل ↗</a></p></div></details>
+ <details class="pkSub"><summary>🎯 مأموریت امروز تو: ساخت اثر هنری قبل از آموزش</summary><div class="pkSubBody">
+  <p class="pkCall">«در این بازی، هوش مصنوعی با تو حرف می‌زند و به تو می‌گوید چه کارهایی می‌توانی انجام بدهی. شاید بعضی از موجودات با تو انگلیسی صحبت کنند؛ اگر متوجه نشدی، روی دکمه زبان کلیک کن تا فارسی ترجمه کند یا از دستیار هوشمند کمک بگیر. هر موجود صدایی دارد؛ می‌توانی صدای آن را بشنوی. حتی می‌توانی دکمه میکروفون را بزنی و با صدای خودت بگویی چه موجودی دوست داری به اقیانوس اضافه شود تا هوش مصنوعی آن را برایت بسازد!»</p>
+  <div class="hb"><button class="pkBtn" data-act="info">🌐 دکمه زبان (ترجمه)</button><button class="pkBtn" data-act="sound">🔊 شنیدن صدای موجودات</button><button class="pkBtn" data-act="mic" id="micS">🎙️ ضبط صدا / درخواست موجود</button><button class="pkBtn" data-act="agent">🤖 دستیار هوشمند</button></div>
+  <p class="pkItem" id="infoS" hidden>در این بازی اگر موجودی انگلیسی صحبت کرد، کلماتی مثل Coral (مرجان)، Octopus (اختاپوس)، Deep Ocean (اقیانوس عمیق) و Frame (قاب موزه) هستند. دستیار هم آماده است تا برات ترجمه کند!</p>
+  <div class="pkItem"><p>«ولی الان می‌خوام بدون کمک اون‌ها خودت اثری خلق کنی با خلاقیت خودت! پس یک طرح بکش، تو گالری ذخیره کن و برای من بفرست.»</p></div>
+  <div class="pkItem"><p>«سورپرایز بعدی اینه که به این نوع نقاشی، <b>طراحی دیجیتال</b> می‌گن. در بسته‌های بعدی ویدیوهایی از بهترین هنرمندهای دیجیتال برات می‌ذارم که شیوه کار با این ابزار رو بهت یاد می‌دن.»</p></div>
+  <div class="pkItem"><p>«همه بازی‌ها کنارشون آموزش‌های جالب و هر کدوم به تو مهارتی یاد می‌دن. فرق کسی که با این ابزار و بازی‌های گوگل فقط بازی می‌کنه با تو اینه که تو غیر از سرگرمی <b>یک هنرمند دیجیتال</b> هم هستی! و می‌تونی بعداً به بقیه یاد بدی: فقط بازی نکن، بیا یادت بدم چه‌جوری مثل من اثر هنری بسازی!»</p></div>
+  <p class="pkCall"><b>🎯 چالش تو:</b> «قرار نیست تو هر بازی همه چی رو ما بهت بگیم. تو خودت باید درگیر چالش شی! پس برای من کشف کن: تو این بازی هر کاری می‌سازی می‌تونی براش یک قاب مخصوص برای گذاشتن تو موزه و گالری شخصیت انتخاب کنی... پیدا کن این قاب‌ها کجای بازی هستند و هر کدوم چه تفاوتی با هم دارند و اینجا برام بنویس.»</p></div></details>
+ <details class="pkSub"><summary>✍️ امروز چه کشف کردی؟</summary><div class="pkSubBody"><div class="disc" data-st="splash" data-name="Splash Canvas - مأموریت قاب‌ها" data-q="امروز چه کشف کردی؟ (ثبت در دفتر دیجیتال من)" data-ph="من کشف کردم که قاب‌های موزه در بخش... قرار دارند و تفاوتشان این است که..."></div></div></details>
+</div></details>
+
+<details><summary>ایستگاه دوم ✦ از عکس خودت یک پرتره هنری بساز! (A National Portrait)</summary><div class="pkBody">
+ <p><small>National Portrait Gallery &amp; Es Devlin</small></p>
+ <details class="pkSub"><summary>📸 چهره‌ات را به یک پرتره زغالیِ زنده تبدیل کن!</summary><div class="pkSubBody">
+  <p>این بازی جذاب و هنری (اثر اس دولین در گوگل آرتز اند کالچر) چهره شما را اسکن می‌کند و با کمک هوش مصنوعی آن را به یک پرتره زغالیِ زنده و متحرک تبدیل می‌کند.</p>
+  <p style="text-align:center"><a class="pkBtn" data-st="portrait" target="_blank" rel="noopener noreferrer" href="https://artsandculture.google.com/experiment/es-devlin-s-a-national-portrait-for-the-national-portrait-gallery/ygE9-jFF-uKiMQ">🎨 ورود به آزمایش پرتره ملی در گوگل ↗</a></p></div></details>
+ <details class="pkSub"><summary>✍️ ثبت کشف و احساس تو</summary><div class="pkSubBody"><div class="disc" data-st="portrait" data-name="پرتره دیجیتال Es Devlin" data-q="ثبت کشف و احساس تو درباره پرتره هوش مصنوعی:" data-ph="پرتره من شبیه نقاشی‌های دوران... شد و جالب‌ترین بخشش این بود که..."></div></div></details>
+</div></details>
+
+<details><summary>ایستگاه سوم ✦ نقاشی با قیچی! (The Wild Palette — پالت وحشی ماتیس)</summary><div class="pkBody">
+ <p><small>Google Arts &amp; Culture ✦ هنر مدرن و برش‌های کاغذی</small></p>
+ <details class="pkSub"><summary>✂️ دنیای برش‌های رنگی هانری ماتیس</summary><div class="pkSubBody">
+  <p>هانری ماتیس وقتی پیر شد، قلم‌مو را کنار گذاشت و با قیچی کاغذهای رنگی را برید و شاهکارهایی شگفت‌انگیز خلق کرد. تو هم وارد آزمایش گوگل شو و قطعه‌های رنگی را کنار هم بچین!</p>
+  <p style="text-align:center"><a class="pkBtn" data-st="matisse" target="_blank" rel="noopener noreferrer" href="https://artsandculture.google.com/experiment/the-wild-palette-matisse-s-cut-outs/XgFd02uR0xG7rw">🎨 ورود به بازی The Wild Palette در گوگل ↗</a></p></div></details>
+ <details class="pkSub"><summary>✍️ امروز چه ترکیب رنگ جالبی کشف کردی؟</summary><div class="pkSubBody"><div class="disc" data-st="matisse" data-name="پالت وحشی ماتیس" data-q="امروز چه ترکیب رنگ جالبی کشف کردی؟" data-ph="من کشف کردم که وقتی رنگ آبی را کنار رنگ نارنجی ماتیس می‌گذارم..."></div></div></details>
+</div></details>
+
+<details id="potD"><summary>ایستگاه چهارم ✦ کارگاه سفال سه‌بعدی (3D Pottery)</summary><div class="pkBody">
+ <p><small>آماده‌ای سفالگر بشی؟ 🏺 ساخت ظروف باستانی و تاریخی</small></p>
+ <p class="pkCall">«اینجا یک تکه سفال معمولی نداری؛ دست خودت را وارد یک کارگاه سفالگری سه‌بعدی کن و یک ظرف واقعی بساز!» شکل ظرف را خودت بساز، به آن رنگ و طرح بده و در آخر ببین چقدر به یک ظرف تاریخی واقعی نزدیک شده‌ای.</p>
+ <details class="pkSub" open><summary>🎬 ویدیوهای معرفی و آموزش کارگاه سفالگری</summary><div class="pkSubBody"><div class="vg">
+  <div class="vc"><h4>ویدیو ۱: معرفی کارگاه سفالگری</h4><video controls preload="metadata" src="videos/pottery-1-intro.mp4">مرورگر شما از ویدیو پشتیبانی نمی‌کند.</video><p><small>معرفی کارگاه سفالگری و نحوه شروع کار با چرخ کوزه‌گری دیجیتال.</small></p></div>
+  <div class="vc"><h4>ویدیو ۲: تکنیک‌ها و نکات کوزه‌گری</h4><video controls preload="metadata" src="videos/pottery-2-tips.mp4">مرورگر شما از ویدیو پشتیبانی نمی‌کند.</video><p><small>آموزش شکل‌دهی لبه‌ها، اضافه کردن دسته و پختن در کوره.</small></p></div></div></div></details>
+ <details class="pkSub"><summary>🏺 شروع سفالگری</summary><div class="pkSubBody"><p style="text-align:center"><a class="pkBtn" data-st="pottery" target="_blank" rel="noopener noreferrer" href="https://artsandculture.google.com/experiment/3d-pottery/nwHg1D0riJ1ltA">🏺 شروع سفالگری در Google Arts &amp; Culture ↗</a></p></div></details>
+ <details class="pkSub"><summary>🕵️ مأموریت امروز تو: باستان‌شناسِ هنرمند</summary><div class="pkSubBody"><p class="pkCall"><b>امروز تو یک «باستان‌شناسِ هنرمند» هستی! 🏺🔎</b><br>یک ظرف بساز که به نظرت می‌تواند متعلق به یک تمدن قدیمی باشد. بعد فکر کن: اگر این ظرف هزار سال بعد پیدا شود، مردم از روی شکل و نقاشی‌هایش چه چیزی درباره تو می‌فهمند؟</p></div></details>
+ <details class="pkSub"><summary>🔎 امروز در کارگاه سفالگری چه چیزی کشف کردی؟</summary><div class="pkSubBody">
+  <div class="disc" data-st="pottery" data-name="کارگاه سفالگری سه‌بعدی" data-q="ساختن کدام قسمت ظرف برایت سخت‌تر بود؟ اگر دوباره بسازی، چه چیزی را تغییر می‌دهی؟ اگر ظرف تو یک اسم داشت، چه اسمی برایش می‌گذاشتی؟" data-ph="پاسخ و کشف سفالگری خودت را اینجا بنویس..."></div></div></details>
+</div></details>
+
+<details><summary>ایستگاه ویژه ✦ بازی‌سازی، اسکرچ و هوش مصنوعی</summary><div class="pkBody">
+ <p><small>مقایسه اسکرچ و هوش مصنوعی گوگل در ساخت بازی</small></p>
+ <p class="pkCall">«قبل از اینکه با هوش مصنوعی آشنا بشی، در اسکرچ کدنویسی می‌کردی و بازی می‌ساختی؛ اما با ابزارهای جدید هوش مصنوعی گوگل می‌تونی کاراکترهایی بسازی که خودشان فکر کنند، حرکت کنند و صحبت کنند! امروز قراره ببینیم چطور هنر، کد و هوش مصنوعی دست به دست هم می‌دهند تا پروژه‌های خارق‌العاده خلق کنی.»</p>
+ <details class="pkSub"><summary>⚖️ اسکرچ سنتی یا هوش مصنوعی گوگل؟</summary><div class="pkSubBody"><div class="cmp">
+  <div class="pkItem"><b>🐱 بازی‌سازی با اسکرچ سنتی</b><ul><li>چیدن بلوک‌های حرکتی و شرطی با دست</li><li>حرکت کاراکتر فقط بر اساس مسیر از پیش تعیین‌شده</li><li>کاراکتر فقط پیام‌های نوشته‌شده را تکرار می‌کند</li><li>نیاز به زمان زیاد برای کدنویسی دستی جزئیات</li></ul></div>
+  <div class="pkItem"><b>🤖 بازی‌سازی با هوش مصنوعی گوگل</b><ul><li>کاراکترها با دیدن دست و چهره بازیکن واکنش هوشمند نشان می‌دهند!</li><li>هوش مصنوعی خودش متن و صدای گفت‌وگوی کاراکتر را در لحظه تولید می‌کند</li><li>نقاشی‌های دستی تو مستقیماً جان می‌گیرند و متحرک می‌شوند</li><li>خلق بازی‌های ده‌ها برابر جذاب‌تر و نوآورانه‌تر!</li></ul></div></div></div></details>
+ <details class="pkSub"><summary>💡 ایده بازی هوشمند تو چیست؟</summary><div class="pkSubBody"><div class="disc" data-st="game" data-name="ایده بازی با اسکرچ و هوش مصنوعی" data-q="اگر یک بازی بسازی که در آن هوش مصنوعی حضور دارد، چه داستانی خواهد داشت؟" data-ph="ایده بازی هوشمند خودت را بنویس..."></div></div></details>
+</div></details>
+
+<details id="noteD"><summary>⭐ دفتر دیجیتال من؛ کشف‌ها و گالری آثار</summary><div class="pkBody">
+ <p>کشف‌ها، یادداشت‌ها و آثاری که در این مسیر می‌سازی اینجا ثبت می‌شوند.</p>
+ <div id="notes"><div class="pkPh">📁 صفحه آماده شروع ماجراجویی توست! وارد یکی از ایستگاه‌ها شو، کشف کن و دکمه «ثبت در دفتر دیجیتال» را بزن تا اینجا نمایش داده شود.</div></div>
+ <p><small>نکته: کشف‌ها فقط در همین مرورگر ذخیره می‌شوند و با دستگاه دیگر همگام نمی‌شوند.</small></p>
+</div></details>
+
+<section class="pkCard pkPaper"><h2>🌍 مسیر ماجراجویی هنرمند دیجیتال</h2>
+ <div class="flow"><span>🌍 کشف</span>←<span>🎨 تجربه</span>←<span>🧪 امتحان</span>←<span>💡 ایده</span>←<span>🖼️ ساختن</span>←<span>⭐ ذخیره</span></div>
+ <p>قرار نیست همه چیز را یکباره بلد باشی. اول امتحان کن، بعد سوال بپرس، بعد چیزهای جدید بساز. 🚀</p></section>
+</main></div>
+
+<script>(function(){"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={coins:0,done:{},notes:[]};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("pkGoogle1")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("pkGoogle1",JSON.stringify(S))}catch(e){}};
+const TASKS=[["splash","Splash Canvas را امتحان کردم"],["portrait","پرتره هنری ساختم"],["matisse","با ماتیس برش زدم"],["pottery","یک ظرف سفالی ساختم"],["game","ایده بازی هوشمندم را نوشتم"],["note","در دفتر دیجیتال کشف ثبت کردم"]];
+let tt;const toast=m=>{const e=$("#pkT");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),2600)};
+function coins(){$("#pkCoins").textContent=S.coins;$("#pkCoins2").textContent=S.coins}
+function renderProg(){
+ $("#pkTasks").innerHTML=TASKS.map(t=>'<label><input type="checkbox" style="width:auto;margin:0" data-t="'+t[0]+'"'+(S.done[t[0]]?" checked":"")+"> "+t[1]+"</label>").join("");
+ const p=Math.round(TASKS.filter(t=>S.done[t[0]]).length/TASKS.length*100);
+ $("#pkPct").textContent=p+"%";$("#pkFill").style.width=p+"%";$("#pkPb").setAttribute("aria-valuenow",p);coins()}
+function mark(k,v=true){if(!!S.done[k]===v)return;S.done[k]=v;if(v){S.coins++;$("#pkSay").textContent="آفرین! یک قدم دیگر جلو رفتی 🎉";toast("+1 🪙")}save();renderProg()}
+$("#pkTasks").addEventListener("change",e=>{if(e.target.dataset.t)mark(e.target.dataset.t,e.target.checked)});
+$$("[data-st]").forEach(a=>{if(a.tagName==="A")a.addEventListener("click",()=>toast("موفق باشی! بعد از بازی، کشفت را اینجا بنویس ✍️"))});
+
+/* discovery boxes */
+$$(".disc").forEach(d=>{
+ d.innerHTML='<b></b><textarea></textarea><p style="margin:6px 0 0"><button class="pkBtn">💡 ثبت در دفتر دیجیتال من</button></p>';
+ d.querySelector("b").textContent=d.dataset.q;const ta=d.querySelector("textarea");ta.placeholder=d.dataset.ph;
+ d.querySelector("button").onclick=()=>{const v=ta.value.trim();if(!v)return toast("⚠️ ابتدا کشف یا نظرت را بنویس.");
+  S.notes.unshift({s:d.dataset.name,t:v,d:new Date().toLocaleDateString("fa-IR")});ta.value="";
+  mark(d.dataset.st);mark("note");save();renderNotes();toast("📖 کشف تو در دفتر دیجیتال ثبت شد!")}});
+function renderNotes(){const b=$("#notes");if(!S.notes.length)return;b.innerHTML="";
+ S.notes.forEach((n,i)=>{const e=document.createElement("div");e.className="pkItem nt";
+  const c=document.createElement("div");c.innerHTML="<b></b><small></small><p></p>";c.children[0].textContent="📖 "+n.s;c.children[1].textContent=n.d;c.children[2].textContent=n.t;
+  const x=document.createElement("button");x.className="pkBtn ghost";x.textContent="🗑️";x.setAttribute("aria-label","delete");x.onclick=()=>{S.notes.splice(i,1);save();renderNotes();if(!S.notes.length)location.reload()};
+  e.append(c,x);b.appendChild(e)})}
+
+/* helper buttons */
+let rec=null;
+$$("[data-act]").forEach(b=>b.onclick=()=>{const a=b.dataset.act;
+ if(a==="info")$("#infoS").hidden=!$("#infoS").hidden;
+ else if(a==="agent")$("#pkAgent").classList.add("open");
+ else if(a==="sound"){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(320,c.currentTime);o.frequency.exponentialRampToValueAtTime(740,c.currentTime+.6);g.gain.setValueAtTime(.25,c.currentTime);g.gain.exponentialRampToValueAtTime(.01,c.currentTime+.6);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.6)}catch(e){}toast("🔊 صدای اقیانوس و موجودات 🐬🌊")}
+ else if(a==="mic")dictate(b,$("#micS").closest(".pkBody").querySelector(".disc textarea"))});
+function dictate(btn,ta){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(rec){try{rec.stop()}catch(e){}rec=null;btn.classList.remove("on");return}
+ if(!R)return toast("مرورگر شما ضبط صدا را پشتیبانی نمی‌کند.");
+ rec=new R();rec.lang="fa-IR";rec.interimResults=false;rec.continuous=true;btn.classList.add("on");toast("🎙️ صحبت کن...");
+ rec.onresult=e=>{let r="";for(let i=e.resultIndex;i<e.results.length;i++)r+=e.results[i][0].transcript;ta.value=(ta.value?ta.value+" ":"")+r};
+ rec.onend=()=>{rec=null;btn.classList.remove("on")};rec.start()}
+
+/* glossary */
+const GL=[["Coral","مرجان"],["Octopus","اختاپوس"],["Deep Ocean","اقیانوس عمیق"],["Frame","قاب موزه"],["Portrait","پرتره"],["Palette","پالت رنگ"],["Cut-outs","برش‌های کاغذی"],["Pottery","سفالگری"],["Wheel","چرخ سفالگری"],["Kiln","کوره"]];
+$("#gl").innerHTML=GL.map(w=>'<div class="pkLw"><b dir="ltr">'+w[0]+'</b><span class="tx">'+w[1]+'</span><button class="pkBtn" data-say="'+w[0]+'" aria-label="play">▶</button></div>').join("");
+$("#gl").addEventListener("click",e=>{const w=e.target.dataset.say;if(!w||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(w);u.lang="en-US";speechSynthesis.cancel();speechSynthesis.speak(u)});
+$("#gloBtn").onclick=()=>{const d=$("#gloD");d.closest("details:not(.pkSub)").open=true;d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"})};
+
+/* end-of-drawer footer */
+const dr=$$(".pkMain>details");
+dr.forEach((d,i)=>{const e=document.createElement("div");e.className="pkEnd";
+ e.innerHTML='<div class="pkDone">✅ پایان این کشو</div><div class="pkEndB"></div>';
+ const nx=dr[i+1];if(nx){const b=document.createElement("button");b.className="pkBtn";b.innerHTML="کشوی بعدی ⬇️";b.onclick=()=>{d.open=false;nx.open=true;nx.scrollIntoView({behavior:"smooth"})};e.lastChild.appendChild(b)}
+ const c=document.createElement("button");c.className="pkBtn ghost";c.textContent="بستن این کشو";c.onclick=()=>{d.open=false;d.scrollIntoView({behavior:"smooth"})};e.lastChild.appendChild(c);
+ d.querySelector(".pkBody").appendChild(e)});
+
+/* agent */
+const ag=$("#pkAgent");$("#pkFab").onclick=()=>ag.classList.toggle("open");$("#pkMin").onclick=()=>{ag.classList.remove("open");if(innerWidth>900)ag.classList.toggle("min")};
+function add(c,t){const m=document.createElement("div");m.className="pkM "+c;m.textContent=t;$("#pkMsgs").appendChild(m);$("#pkMsgs").scrollTop=1e9}
+function send(){const i=$("#pkInput"),t=i.value.trim();if(!t)return;add("u",t);i.value="";
+ setTimeout(()=>add("a",/کجا|چیکار/.test(t)?"می‌تونی وارد یکی از ایستگاه‌ها (مثل Splash Canvas یا کارگاه سفالگری) بشی، کشف کنی و نظرت رو در دفتر دیجیتال ثبت کنی! 🎨":/انگلیسی|زبان/.test(t)?"روی دکمه «زبان را ساده کن» در بالای صفحه بزن تا کلمه‌ها رو با تلفظ ببینی.":"آفرین بر تو هنرمند خلاق! حواست باشه بعد از هر تجربه، کشفت رو در دفترچه ثبت کنی تا در پرونده رشدت باقی بمونه! 🚀"),500)}
+$("#pkSend").onclick=send;$("#pkInput").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+$("#pkMic").onclick=function(){dictate(this,$("#pkInput"))};
+
+/* study clock */
+let st=0,tot=0,run=true;const f=n=>[n/3600|0,n/60%60|0,n%60].map(v=>String(v).padStart(2,"0")).join(":");
+setInterval(()=>{tot++;if(run&&!document.hidden)st++;$("#dS").textContent=f(st);$("#dT").textContent=f(tot)},1e3);
+$("#clkP").onclick=function(){run=!run;this.textContent=run?"توقف":"ادامه"};$("#clkR").onclick=()=>{st=0;tot=0};
+$("#clkMin").onclick=()=>$("#pkClock").classList.toggle("min");
+renderProg();renderNotes();
+})();
+</script>
+</body>
+</html>
